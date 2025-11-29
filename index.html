@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Super RABÄ Spiel</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        html::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui-layer">
+            <div id="lives"></div>
+            <div id="score">🏆 100</div>
+            <div id="coins">🪙 0</div>
+            <div id="esc-hint" style="font-size: 14px; color: #aaa; margin-top: 5px;">Press ESC to switch Character
+            </div>
+        </div>
+        <div id="game-over-screen" class="hidden">
+            <h1>Game Over</h1>
+            <button id="restart-btn">Restart</button>
+        </div>
+        <div id="level-transition-screen" class="hidden">
+            <h1>Level Complete!</h1>
+            <p>Get ready for the next level...</p>
+        </div>
+        <div id="shop-screen" class="hidden">
+            <h1>Item Shop</h1>
+            <p>Welcome! Press F to Close.</p>
+            <button id="buy-wings-btn">Wings - 12 Coins (Press M)</button>
+            <p id="shop-message"></p>
+        </div>
+
+        <!-- Skin Selection Menu -->
+        <div id="skin-menu" class="hidden">
+            <h1>🎨 Charakter Auswahl</h1>
+            <p class="menu-subtitle">Drücke ESC zum Schließen</p>
+
+            <div class="menu-navigation">
+                <button id="menu-prev" class="menu-arrow">◄</button>
+                <div id="skin-grid">
+                    <div class="skin-card selected" data-skin="raba">
+                        <div class="skin-preview" id="preview-raba"></div>
+                        <h3>RABÄ</h3>
+                        <p>Original Hero</p>
+                        <div class="selected-badge">✓ AUSGEWÄHLT</div>
+                    </div>
+                    <div class="skin-card" data-skin="luigi">
+                        <div class="skin-preview" id="preview-luigi"></div>
+                        <h3>Luigi</h3>
+                        <p>Green Plumber</p>
+                        <div class="selected-badge">✓ AUSGEWÄHLT</div>
+                    </div>
+                    <div class="skin-card" data-skin="toad">
+                        <div class="skin-preview" id="preview-toad"></div>
+                        <h3>Toad</h3>
+                        <p>Mushroom Friend</p>
+                        <div class="selected-badge">✓ AUSGEWÄHLT</div>
+                    </div>
+                    <div class="skin-card" data-skin="yoshi">
+                        <div class="skin-preview" id="preview-yoshi"></div>
+                        <h3>Yoshi</h3>
+                        <p>Dino Companion</p>
+                        <div class="selected-badge">✓ AUSGEWÄHLT</div>
+                    </div>
+                    <div class="skin-card" data-skin="diddy">
+                        <div class="skin-preview" id="preview-diddy"></div>
+                        <h3>Diddy Kong</h3>
+                        <p>Super Mario Original</p>
+                        <div class="selected-badge">✓ AUSGEWÄHLT</div>
+                    </div>
+                    <div class="skin-card" data-skin="dk">
+                        <div class="skin-preview" id="preview-dk"></div>
+                        <h3>Donkey Kong</h3>
+                        <p>King of the Jungle</p>
+                        <div class="selected-badge">✓ AUSGEWÄHLT</div>
+                    </div>
+                </div>
+                <button id="menu-next" class="menu-arrow">►</button>
+            </div>
+        </div>
+
+        <!-- Mobile Touch Controls -->
+        <div id="mobile-controls">
+            <div class="control-group left-controls">
+                <button id="btn-left" class="control-btn direction-btn">◄</button>
+                <button id="btn-right" class="control-btn direction-btn">►</button>
+            </div>
+            <div class="control-group center-controls">
+                <button id="btn-menu" class="control-btn menu-btn">🎨</button>
+            </div>
+            <div class="control-group right-controls">
+                <button id="btn-jump" class="control-btn action-btn">JUMP</button>
+                <button id="btn-shoot" class="control-btn action-btn">SHOOT</button>
+                <button id="btn-action" class="control-btn action-btn small">WINGS</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+
+</html>

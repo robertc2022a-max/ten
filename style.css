@@ -1,0 +1,474 @@
+body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 3px 3px 0 #000;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 10;
+}
+
+#game-over-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    z-index: 20;
+}
+
+#game-over-screen h1 {
+    font-size: 60px;
+    margin-bottom: 30px;
+    text-shadow: 4px 4px 0 #000;
+    color: #e52521;
+}
+
+#game-over-screen p {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+#level-transition-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #FFD700;
+    z-index: 30;
+}
+
+#level-transition-screen h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+    text-shadow: 4px 4px 0 #000;
+}
+
+#level-transition-screen p {
+    font-size: 24px;
+    color: white;
+}
+
+.hidden {
+    display: none !important;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 24px;
+    cursor: pointer;
+    background: #e52521;
+    border: 3px solid white;
+    color: white;
+    margin-top: 20px;
+    font-family: inherit;
+    text-transform: uppercase;
+    box-shadow: 4px 4px 0 #000;
+}
+
+button:hover {
+    background: #ff4444;
+    transform: scale(1.05);
+}
+
+#shop-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #FFD700;
+    z-index: 40;
+}
+
+#shop-screen h1 {
+    font-size: 50px;
+    margin-bottom: 20px;
+    text-shadow: 4px 4px 0 #000;
+}
+
+#shop-screen p {
+    font-size: 24px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+#shop-message {
+    color: red;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Skin Selection Menu */
+
+#skin-menu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    z-index: 50;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#skin-menu h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    text-shadow: 4px 4px 0 #000;
+    color: #FFD700;
+}
+
+.menu-subtitle {
+    font-size: 18px;
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+.menu-navigation {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    justify-content: center;
+}
+
+.menu-arrow {
+    background: transparent;
+    border: none;
+    color: #FFD700;
+    font-size: 48px;
+    cursor: pointer;
+    padding: 10px;
+    box-shadow: none;
+    margin: 0;
+}
+
+.menu-arrow:hover {
+    background: transparent;
+    transform: scale(1.2);
+    color: white;
+}
+
+#skin-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    width: auto;
+}
+
+.skin-card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    text-align: center;
+    min-width: 150px;
+}
+
+.skin-card:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 215, 0, 0.8);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+}
+
+.skin-card.selected {
+    background: rgba(255, 215, 0, 0.2);
+    border-color: #FFD700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.skin-preview {
+    width: 100%;
+    height: 150px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.skin-card h3 {
+    font-size: 24px;
+    margin: 10px 0 5px 0;
+    color: #FFD700;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.skin-card p {
+    font-size: 14px;
+    color: #ccc;
+    margin: 0;
+}
+
+.selected-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #4CAF50;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    display: none;
+}
+
+.skin-card.selected .selected-badge {
+    display: block;
+}
+
+/* Responsive skin menu */
+@media (max-width: 1100px) {
+    #skin-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    #skin-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    #skin-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    #skin-menu h1 {
+        font-size: 28px;
+    }
+
+    .skin-preview {
+        height: 120px;
+    }
+}
+
+/* Mobile Touch Controls */
+#mobile-controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 180px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 20px;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.control-group {
+    display: flex;
+    gap: 15px;
+    pointer-events: auto;
+}
+
+.left-controls {
+    flex-direction: row;
+    align-items: center;
+}
+
+.right-controls {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.center-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.control-btn {
+    background: rgba(255, 255, 255, 0.3);
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.1s ease;
+}
+
+.direction-btn {
+    width: 70px;
+    height: 70px;
+    font-size: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-btn {
+    padding: 15px 25px;
+    min-width: 100px;
+    height: 60px;
+}
+
+.action-btn.small {
+    padding: 10px 20px;
+    min-width: 80px;
+    height: 45px;
+    font-size: 16px;
+}
+
+.menu-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.control-btn:active {
+    background: rgba(255, 255, 255, 0.6);
+    transform: scale(0.95);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Hide controls on desktop */
+@media (min-width: 1024px) {
+    #mobile-controls {
+        display: none;
+    }
+}
+
+/* Adjust for smaller screens */
+@media (max-width: 480px) {
+    .direction-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 28px;
+    }
+
+    .action-btn {
+        padding: 12px 20px;
+        min-width: 85px;
+        height: 50px;
+        font-size: 16px;
+    }
+
+    .action-btn.small {
+        padding: 8px 15px;
+        min-width: 70px;
+        height: 40px;
+        font-size: 14px;
+    }
+
+    .menu-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+
+    #ui-layer {
+        font-size: 24px;
+        top: 10px;
+        left: 10px;
+    }
+}
+
+/* Landscape orientation adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+    #mobile-controls {
+        height: 140px;
+        padding: 10px;
+    }
+
+    .direction-btn {
+        width: 55px;
+        height: 55px;
+    }
+
+    .action-btn {
+        height: 45px;
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+
+    .action-btn.small {
+        height: 35px;
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .menu-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+}
